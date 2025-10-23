@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Commander - Configuração</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Voice Commander</h1>
+            <p>Configure seus comandos de voz e ações</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Status Panel -->
+            <div class="panel status-panel">
+                <h2>Status do Sistema</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <label>Reconhecimento:</label>
+                        <span id="recognition-status" class="status-value">Desconectado</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Modo:</label>
+                        <span id="listening-mode" class="status-value">Sempre Ativo</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Idioma:</label>
+                        <span id="language" class="status-value">pt-BR</span>
+                    </div>
+                </div>
+                <div class="status-actions">
+                    <button id="toggle-listening" class="btn btn-primary">Iniciar Escuta</button>
+                    <button id="test-recognition" class="btn btn-secondary">Testar Reconhecimento</button>
+                </div>
+            </div>
+
+            <!-- Configuration Panel -->
+            <div class="panel config-panel">
+                <h2>Configurações</h2>
+                <div class="config-grid">
+                    <div class="config-group">
+                        <label for="recognition-mode">Modo de Reconhecimento:</label>
+                        <select id="recognition-mode">
+                            <option value="offline">Offline (Vosk)</option>
+                            <option value="online">Online (Google)</option>
+                        </select>
+                    </div>
+                    <div class="config-group">
+                        <label for="listening-mode-select">Modo de Escuta:</label>
+                        <select id="listening-mode-select">
+                            <option value="always_on">Sempre Ativo</option>
+                            <option value="push_to_talk">Push-to-Talk</option>
+                        </select>
+                    </div>
+                    <div class="config-group">
+                        <label for="language-select">Idioma:</label>
+                        <select id="language-select">
+                            <option value="pt-BR">Português (Brasil)</option>
+                            <option value="en-US">English (US)</option>
+                            <option value="es-ES">Español</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="de-DE">Deutsch</option>
+                        </select>
+                    </div>
+                    <div class="config-group">
+                        <label for="similarity-threshold">Limiar de Similaridade:</label>
+                        <input type="range" id="similarity-threshold" min="0.1" max="1.0" step="0.1" value="0.8">
+                        <span id="similarity-value">0.8</span>
+                    </div>
+                </div>
+                <div class="config-actions">
+                    <button id="save-config" class="btn btn-success">Salvar Configurações</button>
+                </div>
+            </div>
+
+            <!-- Commands Panel -->
+            <div class="panel commands-panel">
+                <h2>Comandos de Voz</h2>
+                <div class="commands-header">
+                    <button id="add-command" class="btn btn-primary">+ Adicionar Comando</button>
+                    <div class="search-box">
+                        <input type="text" id="search-commands" placeholder="Buscar comandos...">
+                    </div>
+                </div>
+                <div id="commands-list" class="commands-list">
+                    <!-- Commands will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Modal -->
+    <div id="command-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Adicionar Comando</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="command-phrase">Frase do Comando:</label>
+                    <input type="text" id="command-phrase" placeholder="Ex: copiar o texto">
+                </div>
+                <div class="form-group">
+                    <label>Ações:</label>
+                    <div id="actions-container">
+                        <!-- Actions will be added here -->
+                    </div>
+                    <button id="add-action" class="btn btn-secondary">+ Adicionar Ação</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-command" class="btn btn-success">Salvar</button>
+                <button id="cancel-command" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Templates -->
+    <template id="keyboard-action-template">
+        <div class="action-item keyboard-action">
+            <div class="action-header">
+                <span class="action-type">Keyboard</span>
+                <button class="remove-action">&times;</button>
+            </div>
+            <div class="action-content">
+                <label>Tipo:</label>
+                <select class="keyboard-type">
+                    <option value="keys">Pressionar Teclas</option>
+                    <option value="text">Digitar Texto</option>
+                </select>
+                <div class="keys-input" style="display: block;">
+                    <label>Teclas (separadas por vírgula):</label>
+                    <input type="text" class="keys-value" placeholder="ctrl, c">
+                </div>
+                <div class="text-input" style="display: none;">
+                    <label>Texto:</label>
+                    <input type="text" class="text-value" placeholder="Texto para digitar">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="mouse-action-template">
+        <div class="action-item mouse-action">
+            <div class="action-header">
+                <span class="action-type">Mouse</span>
+                <button class="remove-action">&times;</button>
+            </div>
+            <div class="action-content">
+                <label>Ação:</label>
+                <select class="mouse-action-type">
+                    <option value="click">Clicar</option>
+                    <option value="move">Mover</option>
+                    <option value="scroll">Rolar</option>
+                </select>
+                <div class="click-options">
+                    <label>Botão:</label>
+                    <select class="mouse-button">
+                        <option value="left">Esquerdo</option>
+                        <option value="right">Direito</option>
+                        <option value="middle">Meio</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="application-action-template">
+        <div class="action-item application-action">
+            <div class="action-header">
+                <span class="action-type">Application</span>
+                <button class="remove-action">&times;</button>
+            </div>
+            <div class="action-content">
+                <label>Selecionar Aplicativo:</label>
+                <div class="app-selector">
+                    <select class="app-select" onchange="handleAppSelection(this)">
+                        <option value="">-- Escolher aplicativo --</option>
+                        <option value="gnome-terminal">Terminal (gnome-terminal)</option>
+                        <option value="firefox">Navegador (Firefox)</option>
+                        <option value="gedit">Editor de Texto (gedit)</option>
+                        <option value="nautilus">Explorador de Arquivos (nautilus)</option>
+                        <option value="code">Visual Studio Code</option>
+                        <option value="kate">Editor Kate</option>
+                        <option value="libreoffice">LibreOffice</option>
+                        <option value="gimp">GIMP</option>
+                        <option value="vlc">VLC Media Player</option>
+                        <option value="custom">Caminho personalizado...</option>
+                    </select>
+                </div>
+                <div class="custom-path-container" style="display: none;">
+                    <label>Caminho personalizado:</label>
+                    <input type="text" class="app-path" placeholder="/usr/bin/aplicativo">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="shell-action-template">
+        <div class="action-item shell-action">
+            <div class="action-header">
+                <span class="action-type">Shell</span>
+                <button class="remove-action">&times;</button>
+            </div>
+            <div class="action-content">
+                <label>Comando:</label>
+                <input type="text" class="shell-command" placeholder="Ex: ls -la">
+            </div>
+        </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
+

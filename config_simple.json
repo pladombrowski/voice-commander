@@ -1,0 +1,64 @@
+{
+  "language": "pt-BR",
+  "recognition_mode": "offline",
+  "listening_mode": "always_on",
+  "hotkey": "ctrl+shift+space",
+  "similarity_threshold": 0.8,
+  "audio_device": null,
+  "commands": [
+    {
+      "phrase": "abrir terminal",
+      "actions": [
+        {
+          "type": "application",
+          "name": "gnome-terminal"
+        }
+      ]
+    },
+    {
+      "phrase": "abrir navegador",
+      "actions": [
+        {
+          "type": "application",
+          "name": "firefox"
+        }
+      ]
+    },
+    {
+      "phrase": "abrir editor",
+      "actions": [
+        {
+          "type": "application",
+          "name": "gedit"
+        }
+      ]
+    },
+    {
+      "phrase": "abrir explorador",
+      "actions": [
+        {
+          "type": "application",
+          "name": "nautilus"
+        }
+      ]
+    },
+    {
+      "phrase": "fechar aplicativo",
+      "actions": [
+        {
+          "type": "keyboard",
+          "keys": ["alt", "f4"]
+        }
+      ]
+    },
+    {
+      "phrase": "minimizar janela",
+      "actions": [
+        {
+          "type": "keyboard",
+          "keys": ["alt", "f9"]
+        }
+      ]
+    }
+  ]
+}

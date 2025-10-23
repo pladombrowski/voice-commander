@@ -1,0 +1,94 @@
+{
+  "language": "pt-BR",
+  "recognition_mode": "offline",
+  "listening_mode": "always_on",
+  "hotkey": "ctrl+shift+space",
+  "similarity_threshold": 0.8,
+  "audio_device": null,
+  "commands": [
+    {
+      "phrase": "copiar",
+      "actions": [
+        {
+          "type": "keyboard",
+          "keys": [
+            "ctrl",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "phrase": "colar",
+      "actions": [
+        {
+          "type": "keyboard",
+          "keys": [
+            "ctrl",
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "phrase": "abrir terminal",
+      "actions": [
+        {
+          "type": "application",
+          "path": "warp-terminal"
+        }
+      ]
+    },
+    {
+      "phrase": "abrir navegador",
+      "actions": [
+        {
+          "type": "application",
+          "name": "firefox"
+        }
+      ]
+    },
+    {
+      "phrase": "abrir editor",
+      "actions": [
+        {
+          "type": "application",
+          "path": "kate"
+        }
+      ]
+    },
+    {
+      "phrase": "abrir explorador",
+      "actions": [
+        {
+          "type": "application",
+          "name": "nautilus"
+        }
+      ]
+    },
+    {
+      "phrase": "fechar aplicativo",
+      "actions": [
+        {
+          "type": "keyboard",
+          "keys": [
+            "alt",
+            "f4"
+          ]
+        }
+      ]
+    },
+    {
+      "phrase": "minimizar janela",
+      "actions": [
+        {
+          "type": "keyboard",
+          "keys": [
+            "alt",
+            "f9"
+          ]
+        }
+      ]
+    }
+  ]
+}
